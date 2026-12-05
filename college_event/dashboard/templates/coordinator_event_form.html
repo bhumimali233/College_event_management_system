@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ mode }} Event | Eventify{% endblock %}
+
+{% block content %}
+<main class="management-page container py-5">
+    <div class="management-heading">
+        <div>
+            <p class="management-kicker">COORDINATOR PORTAL</p>
+            <h1>{{ mode }} Event</h1>
+            <p>Publish the event details students need before registering.</p>
+        </div>
+        <a href="{% url 'manage_events' %}" class="btn btn-outline-light">Back to Events</a>
+    </div>
+
+    <section class="management-panel">
+        <form method="post" enctype="multipart/form-data" class="row g-4">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="{% if field.name == 'description' or field.name == 'image' %}col-12{% else %}col-md-6{% endif %}">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}<div class="text-danger small mt-2">{{ error }}</div>{% endfor %}
+                </div>
+            {% endfor %}
+            <div class="col-12 d-flex gap-3 pt-2">
+                <button type="submit" class="btn register-btn">{{ mode }} Event</button>
+                <a href="{% url 'manage_events' %}" class="btn btn-outline-light">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+{% endblock %}

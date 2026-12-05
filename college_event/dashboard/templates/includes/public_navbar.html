@@ -1,0 +1,24 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container">
+        <a href="{% url 'index' %}" class="logo"><img src="{% static 'image/logo.png' %}" alt="Eventify Logo"></a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><i class="bi bi-list text-white"></i></button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'events' %}">Events</a></li>
+                {% if is_student %}<li class="nav-item"><a class="nav-link" href="{% url 'my_registrations' %}">My Registrations</a></li>{% endif %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'features' %}">Features</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+                {% if is_coordinator %}<li class="nav-item ms-3"><a class="btn btn-outline-light nav-btn" href="{% url 'coordinator_dashboard' %}">Dashboard</a></li>{% endif %}
+                {% if request.user.is_authenticated %}
+                    <li class="nav-item ms-2"><a class="btn register-btn" href="{% url 'logout' %}">Logout</a></li>
+                {% else %}
+                    <li class="nav-item ms-3"><a class="btn btn-outline-light nav-btn" href="{% url 'login' %}">Login</a></li>
+                    <li class="nav-item ms-2"><a class="btn register-btn" href="{% url 'register' %}">Register</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

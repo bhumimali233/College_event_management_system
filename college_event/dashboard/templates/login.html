@@ -1,0 +1,255 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Login | Eventify
+{% endblock %}
+
+{% block content %}
+
+<div class="noise"></div>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<div class="container-fluid min-vh-100">
+
+    <div class="row min-vh-100">
+
+        <!-- LEFT -->
+
+        <div class="col-lg-7 hero d-none d-lg-flex">
+
+            <div class="hero-content">
+
+                <h1>
+
+                    DISCOVER
+
+                    <span>AMAZING</span>
+
+                    EVENTS
+
+                </h1>
+
+                <p>
+
+                    Register for technical events,
+                    hackathons,
+                    workshops,
+                    sports,
+                    seminars and cultural festivals.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="col-lg-5 d-flex justify-content-center align-items-center">
+
+            <div class="login-card">
+
+                <h2>
+
+                    Welcome Back
+
+                </h2>
+
+                <p class="subtitle">
+
+                    Login to continue your journey.
+
+                </p>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-danger">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <input type="hidden" name="role" id="loginRole" value="Student">
+
+                    <div class="role-switch" aria-label="Choose account type">
+                        <button type="button" class="role-option active" data-role="Student">
+                            <i class="bi bi-mortarboard"></i>
+                            Student
+                        </button>
+                        <button type="button" class="role-option" data-role="Coordinator">
+                            <i class="bi bi-person-badge"></i>
+                            Coordinator
+                        </button>
+                    </div>
+
+                    <!-- Student login -->
+
+                    <div class="mb-4" id="studentLoginFields">
+
+                        <label>Enrollment Number</label>
+
+                        <div class="input-box">
+
+                            <i class="bi bi-person-vcard"></i>
+
+                            <input
+                                type="text"
+                                name="enrollment_number"
+                                id="enrollmentNumber"
+                                placeholder="Enrollment Number"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Coordinator login -->
+
+                    <div class="mb-4 d-none" id="coordinatorLoginFields">
+
+                        <label>Email Address</label>
+
+                        <div class="input-box">
+
+                            <i class="bi bi-envelope"></i>
+
+                            <input
+                                type="email"
+                                name="email"
+                                id="coordinatorEmail"
+                                placeholder="Email Address"
+                                disabled>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Password -->
+
+                    <div class="mb-3">
+
+                        <label>Password</label>
+
+                        <div class="input-box">
+
+                            <i class="bi bi-lock"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="eye"
+                                onclick="togglePassword('password','eyeIcon')">
+
+                                <i
+                                    id="eyeIcon"
+                                    class="bi bi-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="options">
+
+                        <label class="remember">
+
+                            <input
+                                type="checkbox">
+
+                            <span>
+
+                                Remember Me
+
+                            </span>
+
+                        </label>
+
+                        <a href="{% url 'forgot_password' %}">
+
+                            Forgot Password?
+
+                        </a>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="main-btn">
+
+                        Login
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+                <div class="divider">
+
+                    <span>OR</span>
+
+                </div>
+
+                <div class="bottom">
+
+                    Are you a coordinator?
+
+                    <a href="{% url 'register' %}">
+
+                        Register here
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const roleInput = document.getElementById("loginRole");
+    const studentFields = document.getElementById("studentLoginFields");
+    const coordinatorFields = document.getElementById("coordinatorLoginFields");
+    const enrollmentNumber = document.getElementById("enrollmentNumber");
+    const coordinatorEmail = document.getElementById("coordinatorEmail");
+
+    document.querySelectorAll(".role-option").forEach((button) => {
+        button.addEventListener("click", () => {
+            const isStudent = button.dataset.role === "Student";
+
+            roleInput.value = button.dataset.role;
+            studentFields.classList.toggle("d-none", !isStudent);
+            coordinatorFields.classList.toggle("d-none", isStudent);
+            enrollmentNumber.disabled = !isStudent;
+            enrollmentNumber.required = isStudent;
+            coordinatorEmail.disabled = isStudent;
+            coordinatorEmail.required = !isStudent;
+
+            document.querySelectorAll(".role-option").forEach((option) => {
+                option.classList.toggle("active", option === button);
+            });
+        });
+    });
+</script>
+{% endblock %}

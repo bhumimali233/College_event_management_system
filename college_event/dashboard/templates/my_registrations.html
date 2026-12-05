@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}My Registrations | Eventify{% endblock %}
+
+{% block content %}
+<main class="management-page container py-5">
+    <div class="management-heading">
+        <div>
+            <p class="management-kicker">STUDENT PORTAL</p>
+            <h1>My Registrations</h1>
+            <p>Events you have registered to attend.</p>
+        </div>
+        <a href="{% url 'events' %}" class="btn register-btn">Browse Events</a>
+    </div>
+
+    <h2 class="h4 mb-3">Upcoming Events</h2>
+    <section class="management-panel table-responsive mb-5">
+        <table class="table management-table align-middle mb-0">
+            <thead><tr><th>Event</th><th>Date</th><th>Venue</th><th>Registered</th><th></th></tr></thead>
+            <tbody>
+                {% for registration in upcoming_registrations %}
+                    <tr>
+                        <td><strong>{{ registration.event.title }}</strong><small>{{ registration.event.category }}</small></td>
+                        <td>{{ registration.event.date }}<small>{{ registration.event.time }}</small></td>
+                        <td>{{ registration.event.venue }}</td>
+                        <td>{{ registration.registered_at|date:"M d, Y" }}</td>
+                        <td class="text-end">
+                            {% if registration.event.registration_deadline >= today %}
+                            <form method="post" action="{% url 'cancel_registration' registration.id %}">
+                                {% csrf_token %}
+                                <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Cancel this registration?');">Cancel</button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5" class="text-center py-5 text-muted">You have no upcoming event registrations.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <h2 class="h4 mb-3">Previous Events</h2>
+    <section class="management-panel table-responsive">
+        <table class="table management-table align-middle mb-0">
+            <thead><tr><th>Event</th><th>Date</th><th>Venue</th><th>Registered</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for registration in past_registrations %}
+                    <tr>
+                        <td><strong>{{ registration.event.title }}</strong><small>{{ registration.event.category }}</small></td>
+                        <td>{{ registration.event.date }}<small>{{ registration.event.time }}</small></td>
+                        <td>{{ registration.event.venue }}</td>
+                        <td>{{ registration.registered_at|date:"M d, Y" }}</td>
+                        <td class="text-end"><span class="text-muted">Completed</span></td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5" class="text-center py-5 text-muted">You have no previous event registrations.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</main>
+{% endblock %}

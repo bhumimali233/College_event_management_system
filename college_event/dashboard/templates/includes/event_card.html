@@ -1,0 +1,44 @@
+{% load static %}
+<div class="col-lg-4 col-md-6">
+    <div class="event-card">
+        <div class="event-image">
+            {% if event.image %}
+                <img src="{{ event.image.url }}" class="img-fluid rounded" alt="{{ event.title }}">
+            {% else %}
+                <div class="logo"><img src="{% static 'image/logo.png' %}" alt="Eventify Logo"></div>
+            {% endif %}
+            <div class="category">{{ event.category }}</div>
+        </div>
+        <div class="event-body">
+            <h3>{{ event.title }}</h3>
+            <p>{{ event.description|truncatewords:20 }}</p>
+            <div class="event-info">
+                <div><i class="bi bi-calendar-event"></i> {{ event.date }}</div>
+                <div><i class="bi bi-clock"></i> {{ event.time }}</div>
+                <div><i class="bi bi-geo-alt"></i> {{ event.venue }}</div>
+                <div><i class="bi bi-people"></i> {{ event.registration_count }} / {{ event.max_participants }} Registered</div>
+            </div>
+            <div class="mt-4">
+                {% if event_status == "past" %}
+                    <span class="main-btn d-flex justify-content-center align-items-center"><i class="bi bi-calendar-check me-2"></i>Event Completed</span>
+                {% elif event_status == "closed" %}
+                    {% if is_student and event.id in registered_event_ids %}
+                        <span class="main-btn d-flex justify-content-center align-items-center"><i class="bi bi-check-circle me-2"></i>Registered</span>
+                    {% else %}
+                        <span class="main-btn d-flex justify-content-center align-items-center"><i class="bi bi-lock me-2"></i>Registration Closed</span>
+                    {% endif %}
+                {% elif request.user.is_authenticated %}
+                    {% if is_student and event.id in registered_event_ids %}
+                        <span class="main-btn d-flex justify-content-center align-items-center"><i class="bi bi-check-circle me-2"></i>Registered</span>
+                    {% elif is_student %}
+                        <a href="{% url 'confirm_event_registration' event.id %}" class="main-btn text-decoration-none d-flex justify-content-center align-items-center"><i class="bi bi-calendar-check me-2"></i>Register Now</a>
+                    {% else %}
+                        <a href="{% url 'manage_events' %}" class="main-btn text-decoration-none d-flex justify-content-center align-items-center"><i class="bi bi-pencil-square me-2"></i>Manage Events</a>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'login' %}" class="main-btn text-decoration-none d-flex justify-content-center align-items-center"><i class="bi bi-box-arrow-in-right me-2"></i>Login to Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

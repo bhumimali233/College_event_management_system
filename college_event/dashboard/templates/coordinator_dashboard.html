@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Coordinator Dashboard | Eventify
+{% endblock %}
+
+{% block content %}
+
+{% include "includes/public_navbar.html" %}
+
+<div class="container py-5 coordinator-dashboard-content">
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+
+        <div>
+
+            <h2 class="coordinator-dashboard-title">
+
+                Welcome,
+
+                {{ request.user.username }}
+
+            </h2>
+
+            <p class="coordinator-dashboard-label">
+
+                Coordinator Dashboard
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="card coordinator-action-card">
+                <div class="card-body">
+                    <h4>👨‍🎓 Import Students</h4>
+                    <p>Create predefined student accounts from a CSV file.</p>
+                    <a href="{% url 'import_students' %}" class="btn coordinator-action-btn">Import</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card coordinator-action-card">
+
+                <div class="card-body">
+
+                    <h4>➕ Create Event</h4>
+
+                    <p>
+
+                        Publish a new event.
+
+                    </p>
+
+                    <a
+                        href="{% url 'create_event' %}"
+                        class="btn coordinator-action-btn">
+
+                        Create
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card coordinator-action-card">
+
+                <div class="card-body">
+
+                    <h4>📋 Manage Events</h4>
+
+                    <p>
+
+                        Edit or delete events.
+
+                    </p>
+
+                    <a
+                        href="{% url 'manage_events' %}"
+                        class="btn coordinator-action-btn">
+
+                        Manage
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card coordinator-action-card">
+
+                <div class="card-body">
+
+                    <h4>👥 Participants</h4>
+
+                    <p>
+
+                        View registered students.
+
+                    </p>
+
+                    <a
+                        href="{% url 'coordinator_participants' %}"
+                        class="btn coordinator-action-btn">
+
+                        View
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card coordinator-action-card">
+
+                <div class="card-body">
+
+                    <h4>📊 Reports</h4>
+
+                    <p>
+
+                        View event analytics.
+
+                    </p>
+
+                    <a
+                        href="{% url 'coordinator_reports' %}"
+                        class="btn coordinator-action-btn">
+
+                        Reports
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include "includes/public_footer.html" %}
+
+
+{% endblock %}

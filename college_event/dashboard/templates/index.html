@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Eventify | Home</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Same CSS -->
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+
+</head>
+
+<body>
+
+<!-- Background -->
+
+<div class="noise"></div>
+
+<div class="blob blob1"></div>
+
+<div class="blob blob2"></div>
+
+<!-- ===========================
+        NAVBAR
+=========================== -->
+{% include "includes/public_navbar.html" %}
+
+<!-- ===========================
+        HERO
+=========================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        
+        <h1>
+
+            DISCOVER
+
+            <span>AMAZING</span>
+
+            EVENTS
+
+        </h1>
+
+        <p>
+
+            Register for technical events, hackathons,
+            cultural festivals, sports tournaments,
+            seminars and workshops from one beautiful
+            platform.
+
+        </p>
+
+        <div class="mt-5">
+
+            {% if request.user.is_authenticated %}
+
+            <a
+                href="{% url 'events' %}"
+                class="main-btn text-decoration-none d-inline-flex align-items-center justify-content-center"
+                style="width:220px;">
+
+                Get Started
+
+            </a>
+
+            {% else %}
+
+            <a
+                href="{% url 'login' %}"
+                class="main-btn text-decoration-none d-inline-flex align-items-center justify-content-center"
+                style="width:220px;">
+
+                Get Started
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% include "includes/public_footer.html" %}
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

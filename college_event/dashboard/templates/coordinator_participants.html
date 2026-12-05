@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Participants | Eventify{% endblock %}
+
+{% block content %}
+<main class="management-page container py-5">
+    <div class="management-heading">
+        <div>
+            <p class="management-kicker">COORDINATOR PORTAL</p>
+            <h1>Participants</h1>
+            <p>Students registered for events you created.</p>
+        </div>
+        <a href="{% url 'coordinator_dashboard' %}" class="btn btn-outline-light">Dashboard</a>
+    </div>
+
+    <section class="management-panel table-responsive">
+        <table class="table management-table align-middle mb-0">
+            <thead><tr><th>Student</th><th>Email</th><th>Event</th><th>Registered</th></tr></thead>
+            <tbody>
+                {% for registration in registrations %}
+                    <tr>
+                        <td><strong>{{ registration.student.username }}</strong></td>
+                        <td>{{ registration.student.email|default:"Not provided" }}</td>
+                        <td>{{ registration.event.title }}</td>
+                        <td>{{ registration.registered_at|date:"M d, Y" }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="4" class="text-center py-5 text-muted">No student registrations yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</main>
+{% endblock %}

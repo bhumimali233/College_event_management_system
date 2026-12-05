@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Import Students | Eventify{% endblock %}
+
+{% block content %}
+<main class="management-page container py-5">
+    <div class="management-heading">
+        <div>
+            <p class="management-kicker">COORDINATOR PORTAL</p>
+            <h1>Import Students</h1>
+            <p>Upload predefined student enrollment accounts in one CSV file.</p>
+        </div>
+        <a href="{% url 'coordinator_dashboard' %}" class="btn btn-outline-light">Dashboard</a>
+    </div>
+    {% if messages %}{% for message in messages %}<div class="alert alert-info">{{ message }}</div>{% endfor %}{% endif %}
+    <section class="management-panel">
+        <p>Required CSV columns:</p>
+        <pre class="mb-4">enrollment_number,email,password
+202600101,student1@example.com,Student@123</pre>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label for="student_file">Student CSV File</label>
+            <input class="form-control mb-4" type="file" name="student_file" id="student_file" accept=".csv" required>
+            <button class="btn register-btn" type="submit">Import Students</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Events | Eventify{% endblock %}
+
+{% block content %}
+<main class="management-page container py-5">
+    <div class="management-heading">
+        <div>
+            <p class="management-kicker">COORDINATOR PORTAL</p>
+            <h1>Manage Events</h1>
+            <p>Edit, review participants, or remove events you created.</p>
+        </div>
+        <a href="{% url 'create_event' %}" class="btn register-btn"><i class="bi bi-plus-lg"></i> Create Event</a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}<div class="alert alert-success">{{ message }}</div>{% endfor %}
+    {% endif %}
+
+    <section class="management-panel table-responsive">
+        <table class="table management-table align-middle mb-0">
+            <thead>
+                <tr><th>Event</th><th>Date</th><th>Venue</th><th>Participants</th><th class="text-end">Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for event in events %}
+                    <tr>
+                        <td><strong>{{ event.title }}</strong><small>{{ event.category }}</small></td>
+                        <td>{{ event.date }}<small>{{ event.time }}</small></td>
+                        <td>{{ event.venue }}</td>
+                        <td>{{ event.participant_count }}</td>
+                        <td class="text-end text-nowrap">
+                            <a href="{% url 'edit_event' event.id %}" class="btn btn-sm btn-outline-light">Edit</a>
+                            <form method="post" action="{% url 'delete_event' event.id %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this event and its registrations?');">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5" class="text-center py-5 text-muted">No events created yet. Create your first event to begin.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</main>
+{% endblock %}

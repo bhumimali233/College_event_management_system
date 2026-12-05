@@ -1,0 +1,773 @@
+/* ==========================================
+                ABOUT HERO
+========================================== */
+
+.about-hero{
+
+    min-height:70vh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding-top:120px;
+
+    position:relative;
+
+}
+
+
+.about-hero-content{
+
+    max-width:850px;
+
+    margin:auto;
+
+}
+
+
+.about-tag,
+.section-tag{
+
+    display:inline-block;
+
+    padding:10px 22px;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid var(--border);
+
+    color:var(--green);
+
+    font-size:14px;
+
+    letter-spacing:1px;
+
+    margin-bottom:25px;
+
+}
+
+
+.about-hero h1{
+
+    font-size:68px;
+
+    line-height:1.1;
+
+    font-weight:700;
+
+    letter-spacing:-2px;
+
+    margin-bottom:25px;
+
+}
+
+
+.about-hero h1 span,
+.about-content h2 span,
+.section-heading h2 span,
+.offer-title h2 span,
+.about-cta h2 span{
+
+    background:linear-gradient(
+        135deg,
+        var(--green),
+        var(--primary)
+    );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+}
+
+
+.about-hero p{
+
+    max-width:720px;
+
+    margin:auto;
+
+    color:var(--gray);
+
+    font-size:19px;
+
+    line-height:32px;
+
+}
+
+
+
+/* ==========================================
+                ABOUT SECTION
+========================================== */
+
+.about-section{
+
+    padding:100px 0;
+
+}
+
+
+.about-content h2{
+
+    font-size:52px;
+
+    line-height:1.15;
+
+    margin-bottom:25px;
+
+}
+
+
+.about-content p{
+
+    color:var(--gray);
+
+    font-size:17px;
+
+    line-height:30px;
+
+    margin-bottom:18px;
+
+}
+
+
+
+/* ==========================================
+                ABOUT CARD
+========================================== */
+
+.about-card{
+
+    padding:45px;
+
+    border-radius:28px;
+
+    background:rgba(18,18,28,.72);
+
+    border:1px solid var(--border);
+
+    backdrop-filter:blur(22px);
+
+    -webkit-backdrop-filter:blur(22px);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.4);
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+.about-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+
+    height:220px;
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+    filter:blur(110px);
+
+    top:-100px;
+
+    right:-80px;
+
+    opacity:.25;
+
+}
+
+
+.about-card-icon{
+
+    width:75px;
+
+    height:75px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    box-shadow:
+        0 15px 35px rgba(139,92,246,.3);
+
+    margin-bottom:25px;
+
+}
+
+
+.about-card-icon i{
+
+    font-size:32px;
+
+    color:white;
+
+}
+
+
+.about-card h3{
+
+    font-size:28px;
+
+    margin-bottom:15px;
+
+}
+
+
+.about-card > p{
+
+    color:var(--gray);
+
+    line-height:29px;
+
+}
+
+
+
+/* ==========================================
+                MINI GRID
+========================================== */
+
+.about-mini-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:15px;
+
+    margin-top:30px;
+
+}
+
+
+.about-mini-grid div{
+
+    padding:18px;
+
+    background:rgba(255,255,255,.04);
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+}
+
+
+.about-mini-grid strong{
+
+    display:block;
+
+    color:#fff;
+
+    margin-bottom:5px;
+
+}
+
+
+.about-mini-grid span{
+
+    color:var(--gray);
+
+    font-size:14px;
+
+}
+
+
+
+/* ==========================================
+                MISSION
+========================================== */
+
+.mission-section{
+
+    padding:100px 0;
+
+}
+
+
+.section-heading{
+
+    max-width:700px;
+
+    margin:auto;
+
+}
+
+
+.section-heading h2{
+
+    font-size:50px;
+
+    margin-bottom:20px;
+
+}
+
+
+.section-heading p{
+
+    color:var(--gray);
+
+    font-size:18px;
+
+    line-height:30px;
+
+}
+
+
+
+/* ==========================================
+                FEATURE CARDS
+========================================== */
+
+.about-feature-card{
+
+    height:100%;
+
+    padding:35px;
+
+    border-radius:26px;
+
+    background:rgba(18,18,28,.72);
+
+    border:1px solid var(--border);
+
+    backdrop-filter:blur(20px);
+
+    -webkit-backdrop-filter:blur(20px);
+
+    transition:.35s ease;
+
+}
+
+
+.about-feature-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:rgba(139,92,246,.5);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.4),
+        0 0 30px rgba(139,92,246,.15);
+
+}
+
+
+.feature-icon{
+
+    width:65px;
+
+    height:65px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    margin-bottom:22px;
+
+}
+
+
+.feature-icon i{
+
+    color:white;
+
+    font-size:28px;
+
+}
+
+
+.about-feature-card h3{
+
+    font-size:25px;
+
+    margin-bottom:12px;
+
+}
+
+
+.about-feature-card p{
+
+    color:var(--gray);
+
+    line-height:28px;
+
+}
+
+
+
+/* ==========================================
+                OFFER SECTION
+========================================== */
+
+.offer-section{
+
+    padding:100px 0;
+
+}
+
+
+.offer-title h2{
+
+    font-size:48px;
+
+    line-height:1.15;
+
+    margin-bottom:20px;
+
+}
+
+
+.offer-title p{
+
+    color:var(--gray);
+
+    font-size:17px;
+
+    line-height:30px;
+
+}
+
+
+.offer-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+
+.offer-item{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:20px;
+
+    padding:25px;
+
+    border-radius:22px;
+
+    background:rgba(18,18,28,.65);
+
+    border:1px solid var(--border);
+
+    transition:.35s ease;
+
+}
+
+
+.offer-item:hover{
+
+    transform:translateX(8px);
+
+    border-color:rgba(139,92,246,.45);
+
+    background:rgba(25,25,35,.8);
+
+}
+
+
+.offer-icon{
+
+    min-width:55px;
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(139,92,246,.15);
+
+    color:var(--green);
+
+    font-size:23px;
+
+}
+
+
+.offer-item h4{
+
+    font-size:20px;
+
+    margin-bottom:7px;
+
+}
+
+
+.offer-item p{
+
+    margin:0;
+
+    color:var(--gray);
+
+    line-height:25px;
+
+}
+
+
+
+/* ==========================================
+                    CTA
+========================================== */
+
+.about-cta{
+
+    padding:80px 0 110px;
+
+}
+
+
+.cta-card{
+
+    padding:70px 40px;
+
+    border-radius:32px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(139,92,246,.16),
+            rgba(184,255,53,.05)
+        );
+
+    border:1px solid var(--border);
+
+    backdrop-filter:blur(20px);
+
+}
+
+
+.about-cta h2{
+
+    font-size:48px;
+
+    margin-bottom:20px;
+
+}
+
+
+.about-cta p{
+
+    color:var(--gray);
+
+    font-size:18px;
+
+    margin-bottom:30px;
+
+}
+
+
+.cta-buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+}
+
+
+.about-outline-btn{
+
+    border:1px solid rgba(255,255,255,.2);
+
+    color:#fff;
+
+    padding:10px 24px;
+
+    border-radius:12px;
+
+}
+
+
+.about-outline-btn:hover{
+
+    background:#fff;
+
+    color:#09090B;
+
+}
+
+
+
+/* ==========================================
+                RESPONSIVE
+========================================== */
+
+@media(max-width:991px){
+
+    .about-hero{
+
+        min-height:60vh;
+
+        padding-top:110px;
+
+    }
+
+
+    .about-hero h1{
+
+        font-size:52px;
+
+    }
+
+
+    .about-content h2{
+
+        font-size:42px;
+
+    }
+
+
+    .section-heading h2{
+
+        font-size:42px;
+
+    }
+
+
+    .offer-title h2{
+
+        font-size:40px;
+
+    }
+
+}
+
+
+@media(max-width:576px){
+
+    .about-hero{
+
+        padding:120px 20px 70px;
+
+    }
+
+
+    .about-hero h1{
+
+        font-size:38px;
+
+        letter-spacing:-1px;
+
+    }
+
+
+    .about-hero p{
+
+        font-size:16px;
+
+        line-height:27px;
+
+    }
+
+
+    .about-section,
+    .mission-section,
+    .offer-section{
+
+        padding:70px 0;
+
+    }
+
+
+    .about-card{
+
+        padding:28px 22px;
+
+    }
+
+
+    .about-content h2{
+
+        font-size:35px;
+
+    }
+
+
+    .section-heading h2{
+
+        font-size:35px;
+
+    }
+
+
+    .offer-title h2{
+
+        font-size:35px;
+
+    }
+
+
+    .about-cta h2{
+
+        font-size:35px;
+
+    }
+
+
+    .about-mini-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .cta-card{
+
+        padding:50px 25px;
+
+    }
+
+}

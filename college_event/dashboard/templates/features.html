@@ -1,0 +1,608 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Eventify | Features</title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="{% static 'css/auth.css' %}">
+
+
+</head>
+
+<body>
+ 
+<!-- ================= NAVBAR ================= -->
+{% include "includes/public_navbar.html" %}
+
+<!-- ================= HERO ================= -->
+
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6 hero-text">
+
+                <h1>
+
+                    Everything you need
+                    to manage college events
+
+                </h1>
+
+                <p>
+
+                    Discover events, register instantly,
+                    communicate with coordinators,
+                    download certificates,
+                    and manage participation
+                    - all from one platform.
+
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#features"
+                    class="main-btn text-decoration-none d-inline-flex align-items-center justify-content-center"
+                    style="width:220px;"">
+
+                        Explore Features
+
+                    </a>
+
+                    {% if request.user.is_authenticated %}
+
+                    <a href="{% url 'events' %}"
+                       class="hero-outline text-decoration-none d-inline-flex align-items-center justify-content-center"
+                       style="width:220px;">
+
+                        Explore Events
+
+                    </a>
+
+                    {% else %}
+
+                    <a href="{% url 'register' %}"
+                       class="hero-outline text-decoration-none d-inline-flex align-items-center justify-content-center"
+                       style="width:220px;">
+
+                        Get Started
+
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6 text-center">
+
+                <div class="hero-card">
+
+                    <div class="floating-icon">
+
+                        <i class="bi bi-calendar-check"></i>
+
+                    </div>
+
+                    <div class="floating-icon delay1">
+
+                        <i class="bi bi-award"></i>
+
+                    </div>
+
+                    <div class="floating-icon delay2">
+
+                        <i class="bi bi-people"></i>
+
+                    </div>
+
+                    <div class="dashboard-preview">
+
+                        <div class="preview-header">
+
+                            <div></div>
+                            <div></div>
+                            <div></div>
+
+                        </div>
+
+                        <div class="preview-body">
+
+                            <div class="preview-box"></div>
+                            <div class="preview-box"></div>
+                            <div class="preview-box"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+
+<section id="features"
+         class="features-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>
+
+                Core Features
+
+            </span>
+
+            <h2>
+
+                Why students love Eventify
+
+            </h2>
+
+            <p>
+
+                Designed to simplify every step of event
+                management for students and administrators.
+
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-card">
+
+                    <div class="icon">
+
+                        <i class="bi bi-calendar-event-fill"></i>
+
+                    </div>
+
+                    <h4>Easy Event Discovery</h4>
+
+                    <p>
+
+                        Browse all upcoming college events
+                        from one centralized dashboard.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-card">
+
+                    <div class="icon">
+
+                        <i class="bi bi-person-check-fill"></i>
+
+                    </div>
+
+                    <h4>Quick Registration</h4>
+
+                    <p>
+
+                        Register in seconds without
+                        filling lengthy forms repeatedly.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-card">
+
+                    <div class="icon">
+
+                        <i class="bi bi-bell-fill"></i>
+
+                    </div>
+
+                    <h4>Easy Communication</h4>
+
+                    <p>
+
+                        Contact respective event managers with ease.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-card">
+
+                    <div class="icon">
+
+                        <i class="bi bi-graph-up-arrow"></i>
+
+                    </div>
+
+                    <h4>Live Dashboard</h4>
+
+                    <p>
+
+                        Monitor registrations,
+                        attendance and event statistics
+                        in real time.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-card">
+
+                    <div class="icon">
+
+                        <i class="bi bi-award-fill"></i>
+
+                    </div>
+
+                    <h4>Certificates</h4>
+
+                    <p>
+
+                        Download digital participation
+                        certificates after successful
+                        event completion.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-card">
+
+                    <div class="icon">
+
+                        <i class="bi bi-shield-lock-fill"></i>
+
+                    </div>
+
+                    <h4>Secure Platform</h4>
+
+                    <p>
+
+                        Your personal information
+                        remains secure using
+                        Django authentication.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= TIMELINE ================= -->
+
+<section class="timeline-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>How It Works</span>
+
+            <h2>Register in Four Easy Steps</h2>
+
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+
+                <div class="timeline-number">
+                    01
+                </div>
+
+                <div class="timeline-content">
+
+                    <h4>Create Account</h4>
+
+                    <p>
+                        Register with your college email
+                        and enrollment number.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <div class="timeline-number">
+                    02
+                </div>
+
+                <div class="timeline-content">
+
+                    <h4>Explore Events</h4>
+
+                    <p>
+                        Browse technical, cultural,
+                        sports and workshop events.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <div class="timeline-number">
+                    03
+                </div>
+
+                <div class="timeline-content">
+
+                    <h4>Register Instantly</h4>
+
+                    <p>
+                        Complete registration with
+                        a single click.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <div class="timeline-number">
+                    04
+                </div>
+
+                <div class="timeline-content">
+
+                    <h4>Attend & Download Certificate</h4>
+
+                    <p>
+
+                        Participate and download
+                        your certificate directly
+                        from the dashboard.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FAQ ================= -->
+
+<section class="faq-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>FAQs</span>
+
+            <h2>Frequently Asked Questions</h2>
+
+        </div>
+
+        <div class="accordion"
+             id="faqAccordion">
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button
+                        class="accordion-button"
+
+                        data-bs-toggle="collapse"
+
+                        data-bs-target="#faq1">
+
+                        Is registration free?
+
+                    </button>
+
+                </h2>
+
+                <div
+                    id="faq1"
+
+                    class="accordion-collapse collapse show"
+
+                    data-bs-parent="#faqAccordion">
+
+                    <div class="accordion-body">
+
+                        Yes.
+                        Students can register
+                        completely free.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button
+                        class="accordion-button collapsed"
+
+                        data-bs-toggle="collapse"
+
+                        data-bs-target="#faq2">
+
+                        Can I cancel my registration?
+
+                    </button>
+
+                </h2>
+
+                <div
+                    id="faq2"
+
+                    class="accordion-collapse collapse"
+
+                    data-bs-parent="#faqAccordion">
+
+                    <div class="accordion-body">
+
+                        Yes.
+                        Cancellation is allowed
+                        before the event deadline.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button
+                        class="accordion-button collapsed"
+
+                        data-bs-toggle="collapse"
+
+                        data-bs-target="#faq3">
+
+                        How do I get my certificate?
+
+                    </button>
+
+                </h2>
+
+                <div
+                    id="faq3"
+
+                    class="accordion-collapse collapse"
+
+                    data-bs-parent="#faqAccordion">
+
+                    <div class="accordion-body">
+
+                        Certificates become
+                        available automatically
+                        after attendance is verified.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CTA ================= -->
+
+<section class="cta-section">
+
+    <div class="container text-center">
+
+        <h2>
+
+            Ready to Join the Next Event?
+
+        </h2>
+
+        <p>
+
+            Start exploring amazing college events,
+            workshops, hackathons,
+            seminars and competitions today.
+
+        </p>
+
+        <a
+            href="{% url 'register' %}"
+
+            class="btn cta-btn">
+
+            Register Now
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+{% include "includes/public_footer.html" %}
+
+<!-- Bootstrap -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JS -->
+
+<script src="{% static 'js/features.js' %}"></script>
+
+</body>
+
+</html>

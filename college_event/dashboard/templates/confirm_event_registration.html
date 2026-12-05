@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirm Registration | Eventify{% endblock %}
+
+{% block content %}
+{% include "includes/public_navbar.html" %}
+
+<main class="management-page container py-5">
+    <div class="management-heading">
+        <div>
+            <p class="management-kicker">STUDENT PORTAL</p>
+            <h1>Confirm Registration</h1>
+            <p>Review the event details before reserving your place.</p>
+        </div>
+        <a href="{% url 'events' %}" class="btn btn-outline-light">Back to Events</a>
+    </div>
+
+    <section class="management-panel">
+        <div class="row g-4">
+            <div class="col-md-7">
+                <p class="management-kicker mb-2">{{ event.category }}</p>
+                <h2 class="h3 mb-3">{{ event.title }}</h2>
+                <p class="mb-4">{{ event.description }}</p>
+                <div class="row g-3">
+                    <div class="col-sm-6"><strong>Date</strong><br>{{ event.date }}</div>
+                    <div class="col-sm-6"><strong>Time</strong><br>{{ event.time }}</div>
+                    <div class="col-sm-6"><strong>Venue</strong><br>{{ event.venue }}</div>
+                    <div class="col-sm-6"><strong>Registration closes</strong><br>{{ event.registration_deadline }}</div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="border rounded-3 p-4 h-100">
+                    <p class="management-kicker mb-2">YOUR REGISTRATION</p>
+                    <p class="mb-3"><strong>Enrollment Number</strong><br>{{ request.user.username }}</p>
+                    <p class="mb-4"><strong>Available Seats</strong><br>{{ available_seats }} remaining</p>
+                    <form method="post" action="{% url 'register_for_event' event.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn register-btn w-100">Confirm Registration</button>
+                    </form>
+                    <p class="small text-muted mt-3 mb-0">Your place is reserved only after you confirm.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}
